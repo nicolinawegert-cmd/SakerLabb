@@ -96,7 +96,10 @@ public class UserRepository
     {
         using var connection = _db.Open();
         var command = connection.CreateCommand();
-        command.CommandText = "DELETE FROM Users WHERE Id = " + userId;
+
+        command.CommandText = "DELETE FROM Users WHERE Id = @userId";
+        command.Parameters.AddWithValue("@userId", userId);
+
         command.ExecuteNonQuery();
     }
 
