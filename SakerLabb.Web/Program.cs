@@ -36,6 +36,8 @@ app.Use(async (context, next) =>
 {
     context.Response.Headers["X-Powered-By"] = "SakerLabb 1.4.2 (ASP.NET Core 10.0)";
     context.Response.Headers["X-Backend-Node"] = Environment.MachineName;
+    context.Response.Headers["X-Frame-Options"] = "DENY";
+
     await next();
 });
 
